@@ -458,9 +458,6 @@ export default function Questionnaire() {
           progressLabel={t(langCode, "nav.progress")}
           langCode={langCode}
           exitLabel={t(langCode, "nav.exit")}
-          validationMessage={
-            submitFailed ? t(langCode, "error.generic") : undefined
-          }
           primary={{
             label: submitting
               ? t(langCode, "status.loading")

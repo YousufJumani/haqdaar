@@ -141,12 +141,18 @@ describe("questionnaire branching", () => {
     answerLeadingNumericSteps();
     finish();
 
-    expect((await screen.findByRole("alert")).textContent).toMatch(/Please try again/);
-    expect(push).not.toHaveBeenCalled();
-
-    delete SCHEME_TRANSLATIONS["en-IN"];
+    const message = "Something went wrong. Please try again.";
+    try {
+      const alert = await screen.findByRole("alert");
+      expect(alert.textContent).toBe(message);
+      expect(screen.getAllByText(message)).toEqual([alert]);
+      expect(push).not.toHaveBeenCalled();
+    } finally {
+      delete SCHEME_TRANSLATIONS["en-IN"];
+    }
     fireEvent.click(screen.getByText("Show what I can get"));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
+    expect(screen.queryByText(message)).toBeNull();
   });
 });
 
