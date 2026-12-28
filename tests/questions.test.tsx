@@ -146,6 +146,8 @@ describe("questionnaire branching", () => {
       const alert = await screen.findByRole("alert");
       expect(alert.textContent).toBe(message);
       expect(screen.getAllByText(message)).toEqual([alert]);
+      expect(alert.previousElementSibling?.id).toBe("question-example");
+      expect(alert.nextElementSibling).toBe(screen.getByRole("button", { name: "Show what I can get" }));
       expect(push).not.toHaveBeenCalled();
     } finally {
       delete SCHEME_TRANSLATIONS["en-IN"];
@@ -349,6 +351,7 @@ describe("§11 question flow affordances", () => {
     render(<Questionnaire />);
     fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "999" } });
     expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("releases a focused number field on wheel without cancelling page scrolling", () => {

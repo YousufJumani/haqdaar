@@ -23,6 +23,8 @@ type QuestionProps = {
   notice?: string;
   /** Shown under the control when the answer is not yet usable. Never a bare red border. */
   validationMessage?: string;
+  /** Use an alert for an error that appears after a deliberate submit. */
+  validationRole?: "status" | "alert";
   step: number;
   stepTotal: number;
   progressLabel: string;
@@ -55,6 +57,7 @@ export default function Question({
   primary,
   notice,
   validationMessage,
+  validationRole = "status",
   step,
   stepTotal,
   progressLabel,
@@ -149,7 +152,7 @@ export default function Question({
 
           {validationMessage && (
             <p
-              role="status"
+              role={validationRole}
               className="mt-4 rounded-[var(--radius-md)] border border-pending-rail bg-pending-soft px-4 py-3 text-lg leading-relaxed text-pending"
             >
               {validationMessage}
